@@ -124,6 +124,13 @@
       "--verify",
       "trial-subtitles"
     ],
+    "summary_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "subtitles",
+      "--summary",
+      "trial-subtitles"
+    ],
     "verify_sample_argv": [
       "python",
       "tools/try_workflow.py",
@@ -131,6 +138,52 @@
       "--verify",
       "examples/verified/subtitles/sample"
     ],
+    "local_source": {
+      "cwd": "repository-root",
+      "python": "3.12",
+      "run_argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "tools/try_workflow.py",
+        "subtitles",
+        "--checkout",
+        "--out",
+        "local-subtitles"
+      ],
+      "verify_argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "tools/try_workflow.py",
+        "subtitles",
+        "--verify",
+        "local-subtitles"
+      ],
+      "summary_argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "tools/try_workflow.py",
+        "subtitles",
+        "--summary",
+        "local-subtitles"
+      ],
+      "cli_prefix": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "tools/source_cli.py",
+        "subtitles"
+      ],
+      "package_install": false,
+      "network_after_extraction": false,
+      "notes": "Uses local source. Creates a fresh output directory."
+    },
     "guide": "examples/verified/subtitles/README.md",
     "receipt": "examples/verified/subtitles/sample/workflow-result.json",
     "artifacts": [

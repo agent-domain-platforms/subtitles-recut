@@ -1,5 +1,7 @@
 # Retime Korean and English SRT subtitles after multiple video cuts
 
+Apply the same cuts to two independent tracks. Review each cue that crosses a cut and check the exported pair. A CMX 3600 edit decision list (EDL) must use a single source at 25 fps.
+
 ## Which subtitles cross a cut?
 
 Four cuts leave six cues to review across two SRT tracks. After those decisions the Korean cue at 9.000 s starts at 5.800 s. This example uses synthetic inputs.
@@ -21,16 +23,29 @@ python tools/try_workflow.py subtitles --plan
 python tools/try_workflow.py subtitles --verify examples/verified/subtitles/sample
 ```
 
-### Repeat the workflow
+### Run from this source tree
+
+With Python 3.12 and a trusted checkout, run these commands from its root. The first creates a new directory. All three run offline, without installing the package.
+
+```sh
+python -I -S -B tools/try_workflow.py subtitles --checkout --out local-subtitles
+python -I -S -B tools/try_workflow.py subtitles --verify local-subtitles
+python -I -S -B tools/try_workflow.py subtitles --summary local-subtitles
+```
+
+To work on your own inputs, use `python -I -S -B tools/source_cli.py subtitles --help` and check the [supported profile](packages/subtitles/README.md).
+
+### Repeat the workflow with the release archive
 
 Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
 
 ```sh
 python tools/try_workflow.py subtitles --out trial-subtitles
 python tools/try_workflow.py subtitles --verify trial-subtitles
+python tools/try_workflow.py subtitles --summary trial-subtitles
 ```
 
-If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
+The summary checks the bundled run locally. It leaves out personal paths and file contents. You can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Try the included example
 
