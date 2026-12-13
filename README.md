@@ -1,8 +1,36 @@
 # Retime Korean and English SRT subtitles after multiple video cuts
 
+## Which subtitles cross a cut?
+
+Four cuts leave six cues to review across two SRT tracks. After those decisions the Korean cue at 9.000 s starts at 5.800 s. This example uses synthetic inputs.
+
+[recut.zip](examples/verified/subtitles/sample/recut.zip) · [Check results](examples/verified/subtitles/sample/workflow-result.json) · [How it works](examples/verified/subtitles/README.md)
+
 Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review. Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.
 
 agent-domain-subtitles 0.1.0a3 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+
+[Input limits and commands](packages/subtitles/README.md) · [Agent guide](skills/retime-srt-cuts/SKILL.md) · [Machine-readable index](capabilities.json)
+
+## Check the example offline
+
+Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.
+
+```sh
+python tools/try_workflow.py subtitles --plan
+python tools/try_workflow.py subtitles --verify examples/verified/subtitles/sample
+```
+
+### Repeat the workflow
+
+Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
+
+```sh
+python tools/try_workflow.py subtitles --out trial-subtitles
+python tools/try_workflow.py subtitles --verify trial-subtitles
+```
+
+If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Try the included example
 

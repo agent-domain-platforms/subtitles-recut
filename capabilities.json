@@ -96,5 +96,49 @@
       }
     }
   ],
-  "optional_skill": null
+  "optional_skill": "skills/retime-srt-cuts/SKILL.md",
+  "worked_example": {
+    "question": "Which subtitles cross a cut?",
+    "before": "Four cuts leave six cues to review across two SRT tracks",
+    "after": "After those decisions the Korean cue at 9.000 s starts at 5.800 s",
+    "input_kind": "synthetic",
+    "runner": "Python 3.12",
+    "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
+    "plan_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "subtitles",
+      "--plan"
+    ],
+    "run_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "subtitles",
+      "--out",
+      "trial-subtitles"
+    ],
+    "verify_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "subtitles",
+      "--verify",
+      "trial-subtitles"
+    ],
+    "verify_sample_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "subtitles",
+      "--verify",
+      "examples/verified/subtitles/sample"
+    ],
+    "guide": "examples/verified/subtitles/README.md",
+    "receipt": "examples/verified/subtitles/sample/workflow-result.json",
+    "artifacts": [
+      "examples/verified/subtitles/sample/recut.zip"
+    ],
+    "sha256": {
+      "examples/verified/subtitles/sample/recut.zip": "1f41c9e34713c0a82758f2643eafd7175b606dbfb2604f92ba1ab72039f8ccf7",
+      "examples/verified/subtitles/sample/workflow-result.json": "3eeb6419ca46d5b23f5d6a14862930e5c51e61eed277048ef11559b11fd0007e"
+    }
+  }
 }
