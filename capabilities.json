@@ -1,0 +1,95 @@
+{
+  "schema_version": "1",
+  "name": "subtitles-recut",
+  "status": "experimental-alpha",
+  "description": "Use one list of deleted time ranges to retime two subtitle tracks with different cue boundaries. Review every line that crosses a cut. Export both SRT files and a cue-by-cue JSON report from a local Python CLI.",
+  "relative_paths_base": "repository-root",
+  "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
+  "distribution": {
+    "tag": "v0.1.0-alpha.8",
+    "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.8",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/SHA256SUMS"
+  },
+  "platforms": [
+    {
+      "domain": "subtitles",
+      "name": "agent-domain-subtitles",
+      "version": "0.1.0a2",
+      "runtime": "python>=3.11",
+      "cli": "adp-subtitles",
+      "capability": "packages/subtitles/src/agent_domain_subtitles/capabilities.json",
+      "intent": "Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks.",
+      "readme": "packages/subtitles/README.md",
+      "source": "packages/subtitles",
+      "license": "Apache-2.0",
+      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/b941999cbf5794ce137f3d6576ff121037353f95/docs/tasks/subtitles.md",
+      "release_assets": [
+        {
+          "filename": "agent_domain_subtitles-0.1.0a2-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/agent_domain_subtitles-0.1.0a2-py3-none-any.whl",
+          "sha256": "6881169c7aa6343ff35c33013c71ba770346d99eb7323ce6c0010cf2eb29ab89",
+          "size_bytes": 19531
+        },
+        {
+          "filename": "agent_domain_subtitles-0.1.0a2.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/agent_domain_subtitles-0.1.0a2.tar.gz",
+          "sha256": "7d756e115ee841649562d83bf74f31ca64a454dbf8d9d11f9e162b418093bf38",
+          "size_bytes": 23887
+        }
+      ],
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/agent_domain_subtitles-0.1.0a2-py3-none-any.whl"
+      ],
+      "capability_argv": [
+        "adp-subtitles",
+        "capabilities"
+      ],
+      "capability_response_pointer": "/result",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "Writable local directory and a single writer per state file"
+        },
+        {
+          "kind": "filesystem",
+          "requirement": "ZIP export requires an existing local output directory with hard link support."
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.8/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
+      "selection_hints": {
+        "task_phrases": [
+          "Retime Korean and English SRT files after a video recut",
+          "Apply one or more deletions on the original timeline to independently timed Korean and English SRT tracks. Review cues that cross a cut before exporting both tracks."
+        ],
+        "accepted_inputs": [
+          "Two UTF-8 SRT tracks with independent cue numbers and line breaks",
+          "One or more ordered, non-overlapping deletion intervals in original milliseconds"
+        ],
+        "outputs": [
+          "Per-cue review with boundary decisions and a verified ZIP containing the retimed subtitles"
+        ],
+        "choose_other_route_when": [
+          "You need translation, audio alignment, insertions, speed changes or other subtitle formats"
+        ],
+        "contract": "Check the versioned capability file before installation."
+      },
+      "source_distribution": {
+        "kind": "monorepo",
+        "domain": "subtitles",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.8/packages/subtitles",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.8/release-manifest.json"
+      }
+    }
+  ],
+  "optional_skill": null
+}

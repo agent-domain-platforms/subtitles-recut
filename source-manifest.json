@@ -1,0 +1,121 @@
+{
+  "schema_version": "1",
+  "canonical_repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
+  "package": {
+    "tag": "v0.1.0-alpha.8",
+    "commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+    "path": "packages/subtitles"
+  },
+  "catalog": {
+    "tag": "v0.1.0-alpha.8",
+    "commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+    "path": "capabilities.json"
+  },
+  "generator": {
+    "path": "tools/build_domain_distributions.py",
+    "sha256": "ca24e7d47d2541a3b3789534eed76f3c6d0c2dc34dc4097fd4fc9b5bcc273d54"
+  },
+  "files": {
+    ".gitattributes": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": ".gitattributes",
+      "sha256": "fa073905f0ee19608afcf7f19a6b44d130182c7d82307326a7213644a433552a"
+    },
+    ".gitignore": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": ".gitignore",
+      "sha256": "1fdeb0425839191c2c45a87053979718d505604bc9d51ea6b7536dad27b62804"
+    },
+    "LICENSE": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "README.md": {
+      "sha256": "8f2bd3ad6b49d2c6604c237ae21e3845053fd3299e19e03127abe09112f25149"
+    },
+    "capabilities.json": {
+      "sha256": "4e7e0f20758266d233025210417eac907d71d7c0c067e47925660053b69ef8f5"
+    },
+    "packages/subtitles/LICENSE": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "packages/subtitles/MANIFEST.in": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/MANIFEST.in",
+      "sha256": "871d11f31226996bf24c0332c2da7cfc9d8fd492d37c9006e5d60e37e2d3b8bb"
+    },
+    "packages/subtitles/README.md": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/README.md",
+      "sha256": "e124cf23a371e9ca16dff16caaf23dd520a798db110b6921fc84059b0ef6d0e8"
+    },
+    "packages/subtitles/THIRD_PARTY_NOTICES.md": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/THIRD_PARTY_NOTICES.md",
+      "sha256": "2917e2e28a8fceb2ff9e5518e0983927e0af8dfac2c8bbae7ab6f28f4df5ac1c"
+    },
+    "packages/subtitles/examples/cuts.json": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/examples/cuts.json",
+      "sha256": "6b9dd99fa0a5e3a969fb07ae9631a9a94565b6f950852fb0c1d6e72a3156a71e"
+    },
+    "packages/subtitles/examples/decisions.json": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/examples/decisions.json",
+      "sha256": "96e6e7c0d6a78e35a19d7c42806b5664fd7ecb1779443d3ed9cb371c4ab5a90e"
+    },
+    "packages/subtitles/examples/en.srt": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/examples/en.srt",
+      "sha256": "2605daf4aa139e88cee163c5c0f6618479132501a8d624e658fdaeca02c38641"
+    },
+    "packages/subtitles/examples/ko.srt": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/examples/ko.srt",
+      "sha256": "a5135e4bf04b7909db607b954dbd30aa336f14c2a886f1609603b3ed4f877243"
+    },
+    "packages/subtitles/pyproject.toml": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/pyproject.toml",
+      "sha256": "6252ebfe5fbcb17d45f7b38710a7413b16357069f551b26ec229e9d3b70b2bcb"
+    },
+    "packages/subtitles/src/agent_domain_subtitles/__init__.py": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/src/agent_domain_subtitles/__init__.py",
+      "sha256": "aa8e296f6b629329fc41ab25bdabb40029ea49559b083018307d8619d7753ff7"
+    },
+    "packages/subtitles/src/agent_domain_subtitles/__main__.py": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/src/agent_domain_subtitles/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    "packages/subtitles/src/agent_domain_subtitles/capabilities.json": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/src/agent_domain_subtitles/capabilities.json",
+      "sha256": "c70d1f56981c35ef2c0797c8ff369c08fdf342cd62d57bef1a888f747d0cc928"
+    },
+    "packages/subtitles/src/agent_domain_subtitles/cli.py": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/src/agent_domain_subtitles/cli.py",
+      "sha256": "ea6a88271d5c5f6935778afa08fd3801e651cf59f04b0b77ba73218c03aa1f41"
+    },
+    "packages/subtitles/src/agent_domain_subtitles/recut.py": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/src/agent_domain_subtitles/recut.py",
+      "sha256": "ce1457129d7c666d77e7f52ebfd0e57e9ab8049e5a5404fec6c79407674178d1"
+    },
+    "packages/subtitles/src/agent_domain_subtitles/workspace.py": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/src/agent_domain_subtitles/workspace.py",
+      "sha256": "f51729de2a64b93ffecb9a18ada86054b4ca6c3c5aa009b457d2708ffc77c19a"
+    },
+    "packages/subtitles/tests/test_workflow.py": {
+      "source_commit": "b941999cbf5794ce137f3d6576ff121037353f95",
+      "source_path": "packages/subtitles/tests/test_workflow.py",
+      "sha256": "98b502852144296fc1b33e8a8c5c56d38686acf545dc7745bdf25eb4acda43e2"
+    }
+  }
+}
