@@ -14,6 +14,21 @@ agent-domain-subtitles 0.1.0a3 is an experimental alpha. This source distributio
 
 [Input limits and commands](packages/subtitles/README.md) · [Agent guide](skills/retime-srt-cuts/SKILL.md) · [Machine-readable index](capabilities.json)
 
+## Check your inputs
+
+Use [first-check.json](first-check.json) to compare your files with this version's supported inputs.
+The [online guide](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#your-files) also links to the release and examples.
+Before opening files, run the version check in the JSON guide. Stop if
+`/result/version` is missing or differs from
+`0.1.0a3`.
+
+For a local trial, start with these synthetic source files. Source digests in the JSON guide cover the
+originals. Use fresh copies and review all conditions before running each command.
+
+- [examples/ko.srt](packages/subtitles/examples/ko.srt) → interview.ko.srt. Copy the Korean UTF-8 SRT byte for byte for --ko. Use its original video clock and preserve its own cue numbering and line breaks.
+- [examples/en.srt](packages/subtitles/examples/en.srt) → interview.en.srt. Copy the English UTF-8 SRT byte for byte for --en. The video clock must match the Korean track. Cue counts and cue boundaries may differ.
+- [examples/cuts.json](packages/subtitles/examples/cuts.json) → interview-cuts.json. Copy the deletion list byte for byte for --cuts. Its sorted, non-overlapping intervals use original-video milliseconds, with the start included and the end excluded.
+
 ## Check the example offline
 
 Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.

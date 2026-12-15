@@ -193,5 +193,19 @@
       "examples/verified/subtitles/sample/recut.zip": "1f41c9e34713c0a82758f2643eafd7175b606dbfb2604f92ba1ab72039f8ccf7",
       "examples/verified/subtitles/sample/workflow-result.json": "3eeb6419ca46d5b23f5d6a14862930e5c51e61eed277048ef11559b11fd0007e"
     }
+  },
+  "first_check": {
+    "path": "first-check.json",
+    "sha256": "a2544c123f418d598157b75cd7544dae8ce73b33f3cf8ae2867b877b95180cdf",
+    "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#your-files",
+    "version_check": {
+      "argv": [
+        "adp-subtitles",
+        "capabilities"
+      ],
+      "json_pointer": "/result/version",
+      "expected": "0.1.0a3",
+      "stop_on_mismatch": true
+    }
   }
 }
