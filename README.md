@@ -10,7 +10,7 @@ Four cuts leave six cues to review across two SRT tracks. After those decisions 
 
 Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review. Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.
 
-agent-domain-subtitles 0.1.0a3 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+agent-domain-subtitles 0.1.0a4 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
 
 [Input limits and commands](packages/subtitles/README.md) · [Agent guide](skills/retime-srt-cuts/SKILL.md) · [Machine-readable index](capabilities.json)
 
@@ -20,7 +20,7 @@ Use [first-check.json](first-check.json) to compare your files with this version
 The [online guide](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#your-files) also links to the release and examples.
 Before opening files, run the version check in the JSON guide. Stop if
 `/result/version` is missing or differs from
-`0.1.0a3`.
+`0.1.0a4`.
 
 For a local trial, start with these synthetic source files. Source digests in the JSON guide cover the
 originals. Use fresh copies and review all conditions before running each command.
@@ -85,12 +85,14 @@ The four cuts flag six cues. A keep decision preserves all text and shortens the
 
 ## Compose operations
 
+- Review Korean and English cue decisions by deletion interval.
+- Experimental. Flag short remaining cues using a caller-supplied duration threshold.
 - Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review.
 - Experimental — Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.
 - Apply one or more original-time deletions, review partial cues per language and validate the revised candidate.
 - Commit the reviewed pair, retry the request with its original ID and verify the exported ZIP.
 
-The [CLI reference and worked examples](packages/subtitles/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/subtitles/src/agent_domain_subtitles/capabilities.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/4b6ef1711a040f9af9815b120792714997d471dc/docs/tasks/subtitles.md) describes release verification.
+The [CLI reference and worked examples](packages/subtitles/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/subtitles/src/agent_domain_subtitles/capabilities.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8/docs/tasks/subtitles.md) describes release verification.
 
 ### Choose another workflow in these cases
 
@@ -101,19 +103,19 @@ The [CLI reference and worked examples](packages/subtitles/README.md) show how t
 
 Use Python 3.11 or newer in a fresh virtual environment. ZIP export requires an existing local output directory with hard link support.
 
-Download the Python wheel listed below. Check its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json). Run these commands in an activated virtual environment. Adjust the archive path to match its download location.
+Download the Python wheel listed below. Check its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json). Run these commands in an activated virtual environment. Adjust the archive path to match its download location.
 
 ```sh
-python -m pip install ./agent_domain_subtitles-0.1.0a3-py3-none-any.whl
+python -m pip install ./agent_domain_subtitles-0.1.0a4-py3-none-any.whl
 adp-subtitles capabilities
 ```
 
 | Archive | SHA-256 |
 | --- | --- |
-| [agent_domain_subtitles-0.1.0a3-py3-none-any.whl](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl) | `83de5a7fd02b66c889c16e37af77f6db6e83a45b226378248d5ac0c58baa2c82` |
-| [agent_domain_subtitles-0.1.0a3.tar.gz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3.tar.gz) | `801327bb3b55f17163aac5e475f22496e014ed57bceea708d2219428d833833e` |
+| [agent_domain_subtitles-0.1.0a4-py3-none-any.whl](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl) | `065240f0bce6724ce02b9a16c55aa80bba0ca676935fdeb585572eea47da7b39` |
+| [agent_domain_subtitles-0.1.0a4.tar.gz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4.tar.gz) | `1023c4dd731e1d2df4bbe4a4205198b519209cf9ba4fe73537696f38daadcd89` |
 
-[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9)
+[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10)
 
 ## Test this checkout
 

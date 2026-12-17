@@ -2,208 +2,208 @@
   "schema_version": "1",
   "canonical_repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "package": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+    "tag": "v0.1.0-alpha.10",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "packages/subtitles"
   },
   "catalog": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+    "tag": "v0.1.0-alpha.10",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "capabilities.json"
   },
   "skill": {
-    "tag": "skills-v0.1.4",
-    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+    "tag": "skills-v0.1.5",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "skills/retime-srt-cuts"
   },
   "example": {
-    "tag": "skills-v0.1.4",
-    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+    "tag": "skills-v0.1.5",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "examples/verified/subtitles",
     "catalog": "site/catalog.json"
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "6f7ab80f063cfb06d3305cb5fb286cdbb9f70a0b4ae536ecbe70fbc72b25d1b9"
+    "sha256": "29a20bbaad9a6d4652e40a33fffc1d037ee7625fb1a181d51a95f60a418244c7"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": ".gitattributes",
       "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
     ".gitignore": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": ".gitignore",
       "sha256": "1fdeb0425839191c2c45a87053979718d505604bc9d51ea6b7536dad27b62804"
     },
     "LICENSE": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "LICENSE",
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "880da50551a15d5e924041ba821e621e384cd723ce1eb6eaeb7c145f4170eb6b"
+      "sha256": "8cdd43985a6cf78853fdfeb6b06382016288cdeebad9e43f3331369b2a13bc97"
     },
     "capabilities.json": {
-      "sha256": "82f2994fef1399a49cca3e7825db5ce2b29eb9ac094e37f1e25b035e9d2a8280"
+      "sha256": "7944078a02a05cdcdb2575ac879c7ae7b3e55f53aaac1d3a38baca5e342aed26"
     },
     "examples/verified/subtitles/README.md": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/subtitles/README.md",
       "sha256": "2204901eb72b3799673ebe3a19344682eb8e126adefad31f39535f96d3a9f335"
     },
     "examples/verified/subtitles/run.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/subtitles/run.py",
       "sha256": "65aebc1a7189813762d3921655636c946046d66419531b16d070297b0064c577"
     },
     "examples/verified/subtitles/sample/recut.zip": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/subtitles/sample/recut.zip",
       "sha256": "1f41c9e34713c0a82758f2643eafd7175b606dbfb2604f92ba1ab72039f8ccf7"
     },
     "examples/verified/subtitles/sample/workflow-result.json": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/subtitles/sample/workflow-result.json",
-      "sha256": "3eeb6419ca46d5b23f5d6a14862930e5c51e61eed277048ef11559b11fd0007e"
+      "sha256": "82c36593d6b55c62d818b709fea64c2ebe8ed130ff7de9938293d3e1b1595dc0"
     },
     "first-check.json": {
-      "sha256": "a2544c123f418d598157b75cd7544dae8ce73b33f3cf8ae2867b877b95180cdf"
+      "sha256": "9c23153266a042a969a607badc04b7f44ea898b808a9b66747fcbe099af97e21"
     },
     "packages/subtitles/LICENSE": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/LICENSE",
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "packages/subtitles/MANIFEST.in": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/MANIFEST.in",
       "sha256": "2028392bf509aa6ee5d4442521c8081e38924a944caeaa5e28ab37ae5bd6eeab"
     },
     "packages/subtitles/README.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/README.md",
-      "sha256": "a1c8bb036313192f513803256f1c7fe6fad09af432dadc8a678421ca688affe1"
+      "sha256": "78fc29bd2fb6f1df26e5fc28297886e5ed5e22dd16c5207949dd7a8894533197"
     },
     "packages/subtitles/THIRD_PARTY_NOTICES.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/THIRD_PARTY_NOTICES.md",
       "sha256": "37d7dc7738ef8c6989ca9e2a04976a538ac8892b5aa6a6a364b81a77af0c3f22"
     },
     "packages/subtitles/examples/cuts.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/examples/cuts.json",
       "sha256": "6b9dd99fa0a5e3a969fb07ae9631a9a94565b6f950852fb0c1d6e72a3156a71e"
     },
     "packages/subtitles/examples/decisions.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/examples/decisions.json",
       "sha256": "96e6e7c0d6a78e35a19d7c42806b5664fd7ecb1779443d3ed9cb371c4ab5a90e"
     },
     "packages/subtitles/examples/en.srt": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/examples/en.srt",
       "sha256": "2605daf4aa139e88cee163c5c0f6618479132501a8d624e658fdaeca02c38641"
     },
     "packages/subtitles/examples/ko.srt": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/examples/ko.srt",
       "sha256": "a5135e4bf04b7909db607b954dbd30aa336f14c2a886f1609603b3ed4f877243"
     },
     "packages/subtitles/examples/premiere-video-25.edl": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/examples/premiere-video-25.edl",
       "sha256": "0cd3bbad618fc51024645f47260550090b26de55506c374b0201050c56fbb691"
     },
     "packages/subtitles/examples/timing-anchors.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/examples/timing-anchors.json",
       "sha256": "53cc44fc6490706dcf06086a90e4561b41663dc9a6f0fa899a8d741eefb21722"
     },
     "packages/subtitles/examples/timing-candidate.srt": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/examples/timing-candidate.srt",
       "sha256": "d7543194f495f4cb6a9b2674be737415dd66706616d201c4ae6fcbd0ae8ab895"
     },
     "packages/subtitles/examples/timing-reference.srt": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/examples/timing-reference.srt",
       "sha256": "dc57e729789690eb8f98f0ea98e9ec1e56943a86ce6f5a10b617d6bb74286a46"
     },
     "packages/subtitles/pyproject.toml": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/pyproject.toml",
-      "sha256": "a27addccfbbbd42343db1703c3ecbc23229eec22451500a11fae64598df0c911"
+      "sha256": "bc91fb95b7eab049d8df486605475933c78c8bd6f4ba7a4dc68e3666953f0447"
     },
     "packages/subtitles/src/agent_domain_subtitles/__init__.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/src/agent_domain_subtitles/__init__.py",
-      "sha256": "a6c03c2136dd65e751a773c0e1cef45c7aa9a0bc538d649a7b3465bfd48ee548"
+      "sha256": "9285310b56e031f0de979c4c7b6ac5ff3ca6e7e1bbad8ea89bd1417343201d63"
     },
     "packages/subtitles/src/agent_domain_subtitles/__main__.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/src/agent_domain_subtitles/__main__.py",
       "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
     },
     "packages/subtitles/src/agent_domain_subtitles/capabilities.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/src/agent_domain_subtitles/capabilities.json",
-      "sha256": "e7d7b68e33bacb0b05db8c3b2d123a669b245dd06b8ee1ecacf9d236163fab11"
+      "sha256": "8fcbb4270fb9afd73b7e0b1cd44d4c45885a1c37f1ae41b886e877bf75c31b6d"
     },
     "packages/subtitles/src/agent_domain_subtitles/cli.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/src/agent_domain_subtitles/cli.py",
-      "sha256": "0729438125eb0c37254eeef95590da67d08d50885259c36f26b83162509e6429"
+      "sha256": "c167a844d3b82f8825ab641d879220c66aa92131d00c04ccb95cbb78ce6efb3d"
     },
     "packages/subtitles/src/agent_domain_subtitles/edl.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/src/agent_domain_subtitles/edl.py",
       "sha256": "93a380aade259b9a60c1a38cba3bb5f4f9918eb4ca47e04b59af564126401923"
     },
     "packages/subtitles/src/agent_domain_subtitles/recut.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/src/agent_domain_subtitles/recut.py",
-      "sha256": "ce1457129d7c666d77e7f52ebfd0e57e9ab8049e5a5404fec6c79407674178d1"
+      "sha256": "c74e47e86325c15320625c4e0ffd6ed074e6492fe8d4d6f77d95580b467544a0"
     },
     "packages/subtitles/src/agent_domain_subtitles/timing.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/src/agent_domain_subtitles/timing.py",
       "sha256": "6280b2d1309fac5ec6c10040281233faca01a65cc20ecd81cce43a2c45c8b5fd"
     },
     "packages/subtitles/src/agent_domain_subtitles/workspace.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/src/agent_domain_subtitles/workspace.py",
-      "sha256": "f51729de2a64b93ffecb9a18ada86054b4ca6c3c5aa009b457d2708ffc77c19a"
+      "sha256": "4e0f7c91f4b37a627831fa0424fbc1403ab81c5a34467f583049f0752e2783d1"
     },
     "packages/subtitles/tests/test_import_and_timing.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/tests/test_import_and_timing.py",
       "sha256": "29580d58b281f01744063146959a613be55f2c123ad999bc579910be65390012"
     },
     "packages/subtitles/tests/test_workflow.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/subtitles/tests/test_workflow.py",
-      "sha256": "98b502852144296fc1b33e8a8c5c56d38686acf545dc7745bdf25eb4acda43e2"
+      "sha256": "092750a46faced34a57b6d7bec6b9d52dd31a41ae05f4acded12d8daabd8d76a"
     },
     "skills/retime-srt-cuts/SKILL.md": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "skills/retime-srt-cuts/SKILL.md",
-      "sha256": "2077952ec0e605f1378aedd8df2bc17ef3b18ab0c9dfa1c0220bdfb4d4dd9123"
+      "sha256": "e0bcf02076c15c9af17b19e6ac018d09703c59ca14eb5fd3c6cec8a3f059a76c"
     },
     "tools/source_cli.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "tools/source_cli.py",
       "sha256": "4b3b73d1a6955bd15e971686e3090db15ce460d494856a1a655e6322ac35da5e"
     },
     "tools/try_workflow.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "tools/try_workflow.py",
       "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
   },
   "first_check": {
-    "base_commit": "5eaaacf58e575ce589e3daa7192fdf0daaa77772",
+    "base_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "base_path": "site/tasks/subtitles/first-check.json",
     "inputs_path": "docs/first-checks/inputs/subtitles.json",
     "inputs_sha256": "a629601caf4e93405a4f5dd035300d8110d0c66592485ce3fb3bc1bae79de374",

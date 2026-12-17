@@ -6,37 +6,37 @@
   "relative_paths_base": "repository-root",
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "distribution": {
-    "tag": "v0.1.0-alpha.9",
-    "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS"
+    "tag": "v0.1.0-alpha.10",
+    "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS"
   },
   "platforms": [
     {
       "domain": "subtitles",
       "name": "agent-domain-subtitles",
-      "version": "0.1.0a3",
+      "version": "0.1.0a4",
       "runtime": "python>=3.11",
       "cli": "adp-subtitles",
       "capability": "packages/subtitles/src/agent_domain_subtitles/capabilities.json",
-      "intent": "Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review. Distinguish fixed offset, accumulating drift and one timing jump using supplied cue matches.",
+      "intent": "Retime Korean and English SRT subtitles after multiple video cuts. Review cues crossing deleted intervals, import single-source 25 fps CMX 3600 EDL files and diagnose timing drift.",
       "readme": "packages/subtitles/README.md",
       "source": "packages/subtitles",
       "license": "Apache-2.0",
-      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/4b6ef1711a040f9af9815b120792714997d471dc/docs/tasks/subtitles.md",
+      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8/docs/tasks/subtitles.md",
       "release_assets": [
         {
-          "filename": "agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl",
-          "sha256": "83de5a7fd02b66c889c16e37af77f6db6e83a45b226378248d5ac0c58baa2c82",
-          "size_bytes": 26144
+          "filename": "agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl",
+          "sha256": "065240f0bce6724ce02b9a16c55aa80bba0ca676935fdeb585572eea47da7b39",
+          "size_bytes": 29149
         },
         {
-          "filename": "agent_domain_subtitles-0.1.0a3.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3.tar.gz",
-          "sha256": "801327bb3b55f17163aac5e475f22496e014ed57bceea708d2219428d833833e",
-          "size_bytes": 34189
+          "filename": "agent_domain_subtitles-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4.tar.gz",
+          "sha256": "1023c4dd731e1d2df4bbe4a4205198b519209cf9ba4fe73537696f38daadcd89",
+          "size_bytes": 40588
         }
       ],
       "install_argv": [
@@ -44,7 +44,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_subtitles-0.1.0a3-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-subtitles",
@@ -65,7 +65,7 @@
           "requirement": "ZIP export requires an existing local output directory with hard link support."
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/subtitles/src/agent_domain_subtitles/capabilities.json",
       "selection_hints": {
         "task_phrases": [
           "Convert a single-source 25 fps CMX 3600 edit list into deletion intervals for SRT review",
@@ -91,8 +91,8 @@
       "source_distribution": {
         "kind": "monorepo",
         "domain": "subtitles",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/subtitles",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/subtitles",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     }
   ],
@@ -191,12 +191,12 @@
     ],
     "sha256": {
       "examples/verified/subtitles/sample/recut.zip": "1f41c9e34713c0a82758f2643eafd7175b606dbfb2604f92ba1ab72039f8ccf7",
-      "examples/verified/subtitles/sample/workflow-result.json": "3eeb6419ca46d5b23f5d6a14862930e5c51e61eed277048ef11559b11fd0007e"
+      "examples/verified/subtitles/sample/workflow-result.json": "82c36593d6b55c62d818b709fea64c2ebe8ed130ff7de9938293d3e1b1595dc0"
     }
   },
   "first_check": {
     "path": "first-check.json",
-    "sha256": "a2544c123f418d598157b75cd7544dae8ce73b33f3cf8ae2867b877b95180cdf",
+    "sha256": "9c23153266a042a969a607badc04b7f44ea898b808a9b66747fcbe099af97e21",
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#your-files",
     "version_check": {
       "argv": [
@@ -204,7 +204,7 @@
         "capabilities"
       ],
       "json_pointer": "/result/version",
-      "expected": "0.1.0a3",
+      "expected": "0.1.0a4",
       "stop_on_mismatch": true
     }
   }

@@ -5,12 +5,13 @@ import io
 import json
 import re
 import zipfile
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 
 LANGUAGES = ("ko", "en")
 PROFILE = "ko-en-srt-deletion-v1"
 STAMP = r"[0-9]{2}:[0-5][0-9]:[0-5][0-9],[0-9]{3}"
 TIME_LINE = re.compile(rf"({STAMP}) --> ({STAMP})")
+CUE_NUMBER = re.compile(r"[1-9][0-9]{0,8}")
 MAX_END_MS = 360_000_000
 
 
@@ -45,7 +46,7 @@ def _stamp(milliseconds):
     return f"{hours:02}:{minutes:02}:{seconds:02},{millis:03}"
 
 
-def parse_srt(text, language, *, allow_empty=False):
+def parse_srt(text, language, *, allow_empty=False, check_separators=True):
     """Return SRT cues with verbatim payload lines and integer milliseconds."""
     text = text.removeprefix("\ufeff").replace("\r\n", "\n")
     if "\r" in text or "\x00" in text:
@@ -60,7 +61,7 @@ def parse_srt(text, language, *, allow_empty=False):
     for block, entry in enumerate(re.split(r"\n{2,}", text), 1):
         lines = entry.split("\n")
         timing = TIME_LINE.fullmatch(lines[1]) if len(lines) >= 3 else None
-        if not timing or not re.fullmatch(r"[1-9][0-9]{0,8}", lines[0]):
+        if not timing or not CUE_NUMBER.fullmatch(lines[0]):
             raise ReviewError("INVALID_SRT", "Expected cue number, timestamps and text",
                               language=language, block=block)
         number = int(lines[0])
@@ -70,6 +71,12 @@ def parse_srt(text, language, *, allow_empty=False):
                               language=language, block=block)
         if any(not line.strip() for line in lines[2:]):
             raise ReviewError("INVALID_SRT", "Blank payload line", language=language, block=block)
+        if check_separators:
+            for index in range(2, len(lines) - 2):
+                if CUE_NUMBER.fullmatch(lines[index]) and TIME_LINE.fullmatch(lines[index + 1]):
+                    raise ReviewError("INVALID_SRT", "Possible embedded cue. Check for a missing blank line between cues",
+                                      language=language, block=block, line_in_block=index + 1,
+                                      suspected_cue_number=int(lines[index]))
         numbers.add(number)
         previous_start = start
         cues.append({"number": number, "start_ms": start, "end_ms": end, "lines": lines[2:]})
@@ -122,6 +129,22 @@ def review_rows(source, cuts, decisions):
     return rows
 
 
+def boundary_groups(cuts, rows):
+    """Index boundary cue IDs by the original cuts they intersect."""
+    starts = [cut["start_ms"] for cut in cuts]
+    ends = [cut["end_ms"] for cut in cuts]
+    groups = [{"cut_ms": [start, end], "boundary_ids": []} for start, end in zip(starts, ends)]
+    for row in rows:
+        if row["classification"] != "boundary":
+            continue
+        cue = row["source"]
+        first = bisect_right(ends, cue["start_ms"])
+        stop = bisect_left(starts, cue["end_ms"])
+        for index in range(first, stop):
+            groups[index]["boundary_ids"].append(row["cue_id"])
+    return groups
+
+
 def _review_cue(language, cue, timeline, decisions):
     start, end = cue["start_ms"], cue["end_ms"]
     cue_id = f"{language}:{cue['number']}"
@@ -147,6 +170,21 @@ def _review_cue(language, cue, timeline, decisions):
         "proposed_time_ms": None if classification == "deleted" else output_time,
         "output_time_ms": output_time if emit else None,
     }
+
+
+def short_duration_warnings(rows, min_duration_ms):
+    """Report retained cues shortened by the edit and below the requested minimum."""
+    warnings = []
+    for row in rows:
+        if row["output_time_ms"] is None:
+            continue
+        start, end = row["output_time_ms"]
+        remaining = end - start
+        source = row["source"]
+        original = source["end_ms"] - source["start_ms"]
+        if remaining < min(original, min_duration_ms):
+            warnings.append({"cue_id": row["cue_id"], "remaining_ms": remaining})
+    return warnings
 
 
 def output_cues(rows, language):
@@ -188,8 +226,10 @@ def check_bundle(data, report):
             if json.loads(archive.read("review.json")) != report:
                 raise ReviewError("INVALID_BUNDLE", "Review table differs from the revision")
             for language in LANGUAGES:
+                # Archived revisions can contain payload accepted before input separator checks.
+                # Compare that payload verbatim with the committed rows.
                 cues = parse_srt(archive.read(f"{language}.srt").decode("utf-8"), language,
-                                 allow_empty=True)
+                                 allow_empty=True, check_separators=False)
                 if cues != output_cues(report["rows"], language):
                     raise ReviewError("INVALID_BUNDLE", "Subtitle text or timing differs",
                                       language=language)

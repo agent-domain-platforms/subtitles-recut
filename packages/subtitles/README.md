@@ -1,5 +1,8 @@
 # Subtitle recut review
 
+Target repository prerelease `v0.1.0-alpha.10` is planned to ship `agent-domain-subtitles` version
+`0.1.0a4`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_subtitles-0.1.0a4-py3-none-any.whl) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+
 Apply one or more source-clock deletions to independently segmented Korean
 and English subtitles. Review every cue that straddles a cut, then commit the
 paired revision and export the two SRTs with a cue-by-cue review table.
@@ -11,11 +14,20 @@ profile. The library runs locally on Python 3.11+ and uses the standard library.
 
 ## Quick start
 
-From `packages/subtitles`, install in an active virtual environment with
-`python -m pip install .`. For a locally built wheel, install
-`agent_domain_subtitles-0.1.0a3-py3-none-any.whl` with `python -m pip install`.
-Use a fresh path for `review.db` when trying this example for the first time.
-`adp-subtitles capabilities` returns the installed capability description.
+After the target release is published, match the downloaded wheel's filename
+and version to the manifest, and compare
+its SHA-256 with the manifest and `SHA256SUMS`. If any value differs, stop
+before installing. From the directory containing the wheel, use an active
+Python 3.11+ virtual environment.
+
+```sh
+python -m pip install --no-index --no-deps ./agent_domain_subtitles-0.1.0a4-py3-none-any.whl
+adp-subtitles capabilities
+```
+
+Proceed only if the JSON reports `ok: true`, `result.name: "agent-domain-subtitles"`
+and `result.version: "0.1.0a4"`. Run the examples from `packages/subtitles`
+with a fresh `review.db`.
 
 ### Review and commit a recut
 
@@ -43,8 +55,8 @@ if [ "$(field valid < check.json)" = True ]; then
 fi
 ```
 
-Read `rows` and `pending` in `plan.json` before selecting decisions. A `validate`
-reply with `ok: true` means the check ran and recorded evidence. With
+Read `rows` and `pending` in `plan.json` before selecting decisions.
+A `validate` reply with `ok: true` means the check ran and recorded evidence. With
 `result.valid: false`, `result.pending` lists the unresolved boundaries. Commit
 requires `result.valid: true` for the exact candidate. Every pending cue needs
 its own `keep` or `drop` entry. `keep` preserves the full cue text and shortens
@@ -94,6 +106,48 @@ the emitted review rows correspond to those numbers in order. For ZIP integrity,
 `verify` checks the artifact checksum and reads back the members against the
 specified revision. The destination directory must exist on a local filesystem
 that supports hard links. An existing file with different bytes is preserved.
+
+### Review boundary cues by cut in a development build
+
+After installing from this checkout, use `review` with the `candidate` or
+`revision` variable from the walkthrough. Run the candidate command before
+choosing decisions. Run the revision command after committing.
+
+```sh
+adp-subtitles --state review.db review --candidate "$candidate" > cut-review.json
+adp-subtitles --state review.db review --revision "$revision" > committed-cut-review.json
+```
+
+The read-only view adds `cut_groups` beside the existing cue rows. Each group
+shows the original cut bounds (`cut_ms`) and the boundary cue IDs it overlaps
+(`boundary_ids`), including empty groups. A cue spanning several cuts appears
+in each affected group. Use the unique `pending` IDs as decision keys so that
+Korean and English cues can receive different decisions. Mere contact at a cut
+endpoint does not create a boundary cue. Overlapping deletion intervals are
+still rejected by `propose`.
+
+The view can also read historical revisions. Save it as a separate JSON file
+as shown above. Existing ZIP review tables and request receipts retain their
+original format.
+
+`review` checks the saved cue rows and pending decisions against the original
+tracks and cuts. Revision reviews also check the saved validation evidence.
+If those records disagree, stop on `CANDIDATE_INCONSISTENT` or
+`VALIDATION_MISMATCH`. The view leaves the workspace intact.
+
+To flag short cues in a development build, review the resolved candidate or
+committed revision with `--min-duration-ms`.
+
+```sh
+adp-subtitles --state review.db review --candidate "$resolved" --min-duration-ms 500
+```
+
+`warnings` lists each affected `cue_id` and `remaining_ms`. Only cues that
+survive the edit and become shorter qualify. At a threshold of 500 ms, the
+walkthrough's kept `ko:3` lasts exactly 500 ms and falls outside the warning
+range. In a separate review that keeps `en:2`, its remaining 100 ms triggers a
+warning. The option accepts nonnegative whole milliseconds. Warnings are
+advisory and preserve cue text, times, decisions and commit eligibility.
 
 ## Revisions and retries
 
@@ -184,6 +238,12 @@ workspace and yield the same result for the same inputs.
   lines. Output preserves cue text and line breaks with UTF-8 and LF and may
   contain an empty track if no cues survive. Cue number and segmentation are
   independent across languages.
+- Separate each cue with a blank line. New input containing a cue number,
+  a complete SRT time line and following text inside a cue payload returns
+  `INVALID_SRT` with the language, block and line within that block. Check the
+  separator in the original file before retrying. Standalone numeric and
+  timestamp payload lines remain valid. Previously committed payloads can
+  still be exported and verified against their recorded revision.
 - A cue fully inside deleted time is `deleted`. A cue with some surviving and
   some deleted time is `boundary`. Other cues are `kept` or `moved` depending
   on whether earlier cuts affect their timestamps.
@@ -195,7 +255,11 @@ SRTs and the package reader. External subtitle editor compatibility is unverifie
 
 ## Reproduce the checks
 
+For local development, run `python -m pip install .` from `packages/subtitles`
+in an active virtual environment.
+
 Run `python -m pytest` from this directory with pytest installed. With `build`,
 `setuptools>=77` and `wheel` installed, run `python -m build --no-isolation` to
-build the wheel and source archive. The `examples/` inputs are original and
+build `agent_domain_subtitles-0.1.0a4-py3-none-any.whl` and
+`agent_domain_subtitles-0.1.0a4.tar.gz`. The `examples/` inputs are original and
 redistributable under Apache-2.0.

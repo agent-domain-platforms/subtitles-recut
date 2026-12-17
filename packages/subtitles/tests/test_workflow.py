@@ -1,10 +1,12 @@
 import json
+import sqlite3
 import zipfile
 from pathlib import Path
 
 import pytest
 
 from agent_domain_subtitles.cli import main
+from agent_domain_subtitles.recut import parse_srt
 
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
@@ -59,6 +61,15 @@ def _decide_and_commit(cli):
 def test_bilingual_review_and_export(cli, tmp_path):
     plan = propose(cli)
     assert plan["pending"] == ["ko:3", "ko:5", "ko:6", "en:2", "en:5", "en:7"]
+    groups = [
+        {"cut_ms": [2000, 3000], "boundary_ids": ["ko:3", "en:2"]},
+        {"cut_ms": [5000, 6200], "boundary_ids": ["ko:5"]},
+        {"cut_ms": [8000, 9000], "boundary_ids": ["en:5"]},
+        {"cut_ms": [9200, 9350], "boundary_ids": ["ko:6", "en:7"]},
+    ]
+    view = cli("review", "--candidate", plan["candidate_id"])
+    assert view == {**plan, "cut_groups": groups}
+    assert cli("status", "--request", "plan")["result"] == plan
     rows = {row["cue_id"]: row for row in plan["rows"]}
     assert rows["ko:1"]["classification"] == "kept"
     assert rows["ko:2"]["classification"] == "deleted"
@@ -107,6 +118,7 @@ def test_bilingual_review_and_export(cli, tmp_path):
         )
         report = json.loads(archive.read("review.json"))
     assert report["rows"] == resolved["rows"]
+    assert cli("review", "--revision", revision) == {**report, "pending": [], "cut_groups": groups}
     assert report["cuts"][-1] == {"start_ms": 9200, "end_ms": 9350}
     assert report["revision_id"] == revision
     assert cli("verify", "--artifact", export["artifact_id"], "--bundle", out)["verified"]
@@ -138,6 +150,7 @@ def test_request_replay_and_replan_use_original_clock(cli, tmp_path):
     next_evidence = validate(cli, next_resolved["candidate_id"], "check-2")["validation_id"]
     next_revision = commit(cli, next_resolved["candidate_id"], next_evidence, "commit-2")
     assert next_revision["parent_revision"] == revision
+    assert cli("review", "--revision", revision)["revision_id"] == revision
     commit(cli, next_resolved["candidate_id"], next_evidence, "stale-commit", error="STALE_REVISION")
     assert cli("status")["current_revision"] == next_revision["revision_id"]
 
@@ -157,6 +170,156 @@ def test_export_recovers_from_blocked_delivery(cli, tmp_path):
     assert cli("export", *arguments, "--out", out) == exported
     assert out.read_bytes() == expected_bytes
     assert cli("verify", "--artifact", exported["artifact_id"], "--bundle", out)["verified"]
+
+
+def test_cut_view_repeats_membership_but_keeps_one_decision(cli, tmp_path):
+    cuts = tmp_path / "cuts.json"
+    cuts.write_text('[{"start_ms":1000,"end_ms":2000},{"start_ms":3000,"end_ms":4000},'
+                    '{"start_ms":5000,"end_ms":5100}]', encoding="utf-8")
+    ko = tmp_path / "ko.srt"
+    ko.write_text("1\n00:00:00,500 --> 00:00:04,500\nCrosses two cuts.\n", encoding="utf-8")
+    en = tmp_path / "en.srt"
+    en.write_text("1\n00:00:02,000 --> 00:00:03,000\nTouches both cuts.\n\n"
+                  "2\n00:00:03,500 --> 00:00:04,500\nCrosses the second cut.\n", encoding="utf-8")
+    inputs = {path: path.read_bytes() for path in (cuts, ko, en)}
+    plan = propose(cli, cuts=cuts, ko=ko, en=en)
+    candidate = plan["candidate_id"]
+    view = cli("review", "--candidate", candidate)
+    assert view == cli("review", "--candidate", candidate)
+    assert [group["boundary_ids"] for group in view["cut_groups"]] == [["ko:1"], ["ko:1", "en:2"], []]
+    assert view["pending"] == ["ko:1", "en:2"]
+
+    decisions = tmp_path / "decisions.json"
+    decisions.write_text('{"ko:1":"keep","en:2":"drop"}', encoding="utf-8")
+    resolved = resolve(cli, candidate, decisions=decisions)
+    verified = validate(cli, resolved["candidate_id"])
+    revision = commit(cli, resolved["candidate_id"], verified["validation_id"])["revision_id"]
+    out = tmp_path / "original.zip"
+    args = ("--request-id", "export", "--revision", revision, "--out", out)
+    artifact = cli("export", *args)
+    original = out.read_bytes()
+
+    next_plan = propose(cli, "next", "--base-revision", revision, cuts=cuts, ko=ko, en=en)
+    next_candidate = next_plan["candidate_id"]
+    assert cli("review", "--candidate", next_candidate)["pending"] == ["ko:1", "en:2"]
+    decisions.write_text('{"ko:1":"keep"}', encoding="utf-8")
+    resolve(cli, next_candidate, request="partial", decisions=decisions, error="INVALID_DECISIONS")
+    unresolved = validate(cli, next_candidate, "next-invalid")
+    commit(cli, next_candidate, unresolved["validation_id"], "blocked", error="UNRESOLVED_BOUNDARIES")
+    assert cli("status")["current_revision"] == revision
+    assert cli("review", "--candidate", candidate) == view
+    assert cli("review", "--revision", revision)["cut_groups"] == view["cut_groups"]
+    assert cli("export", *args) == artifact and out.read_bytes() == original
+    assert {path: path.read_bytes() for path in inputs} == inputs
+
+
+def test_cut_view_requires_one_existing_reference(cli):
+    cli("review", error="INVALID_ARGUMENT")
+    cli("review", "--revision", "missing", "--candidate", "missing", error="INVALID_ARGUMENT")
+    cli("review", "--candidate", "missing", error="UNKNOWN_WORKSPACE")
+    propose(cli)
+    cli("review", "--revision", "missing", error="UNKNOWN_REFERENCE")
+
+
+def test_duration_warning_boundary_is_strict_and_advisory(cli, tmp_path):
+    plan = propose(cli)
+    decisions = json.loads((EXAMPLES / "decisions.json").read_bytes())
+    decisions["en:2"] = "keep"
+    path = tmp_path / "decisions.json"
+    path.write_text(json.dumps(decisions), encoding="utf-8")
+    resolved = resolve(cli, plan["candidate_id"], decisions=path)
+    candidate = resolved["candidate_id"]
+    args = ("--candidate", candidate)
+    state = tmp_path / "review.db"
+    stored = state.read_bytes()
+    original = cli("review", *args)
+    expected = {**original, "min_duration_ms": 500, "warnings": [{"cue_id": "en:2", "remaining_ms": 100}]}
+    assert cli("review", *args, "--min-duration-ms", 500) == expected
+    assert cli("review", *args, "--min-duration-ms", 500) == expected
+    for threshold in (0, 100):
+        assert cli("review", *args, "--min-duration-ms", threshold)["warnings"] == []
+    for threshold in (-1, "0.5"):
+        cli("review", *args, "--min-duration-ms", threshold, error="INVALID_ARGUMENT")
+    assert state.read_bytes() == stored
+
+    evidence = validate(cli, candidate)
+    assert evidence["valid"] is True
+    revision = commit(cli, candidate, evidence["validation_id"])["revision_id"]
+    archive = tmp_path / "review.zip"
+    export = ("--request-id", "archive", "--revision", revision, "--out", archive)
+    artifact = cli("export", *export)
+    before = archive.read_bytes()
+    committed = cli("review", "--revision", revision)
+    assert cli("review", "--revision", revision, "--min-duration-ms", 500) == {
+        **committed, "min_duration_ms": 500, "warnings": expected["warnings"],
+    }
+    assert cli("export", *export) == artifact and archive.read_bytes() == before
+    assert cli("verify", "--artifact", artifact["artifact_id"], "--bundle", archive)["verified"]
+    with zipfile.ZipFile(archive) as bundle:
+        assert "warnings" not in json.loads(bundle.read("review.json"))
+        assert b"00:00:01,900 --> 00:00:02,000\nA visitor comes in." in bundle.read("en.srt")
+
+
+def test_duration_warning_only_applies_to_shortened_retained_cues(cli, tmp_path):
+    cuts = tmp_path / "cuts.json"
+    cuts.write_text('[{"start_ms":1000,"end_ms":1200}]', encoding="utf-8")
+    ko = tmp_path / "ko.srt"
+    ko.write_text("1\n00:00:00,100 --> 00:00:00,200\nAlways short.\n\n"
+                  "2\n00:00:00,900 --> 00:00:01,100\nKept after trimming.\n", encoding="utf-8")
+    en = tmp_path / "en.srt"
+    en.write_text("1\n00:00:01,050 --> 00:00:01,350\nDropped.\n\n"
+                  "2\n00:00:01,400 --> 00:00:01,550\nShifted only.\n", encoding="utf-8")
+    plan = propose(cli, cuts=cuts, ko=ko, en=en)
+    pending = cli("review", "--candidate", plan["candidate_id"], "--min-duration-ms", 500)
+    assert pending["warnings"] == [] and pending["pending"] == ["ko:2", "en:1"]
+    decisions = tmp_path / "decisions.json"
+    decisions.write_text('{"ko:2":"keep","en:1":"drop"}', encoding="utf-8")
+    resolved = resolve(cli, plan["candidate_id"], decisions=decisions)
+    review = cli("review", "--candidate", resolved["candidate_id"], "--min-duration-ms", 500)
+    assert review["warnings"] == [{"cue_id": "ko:2", "remaining_ms": 100}]
+
+
+@pytest.mark.parametrize(("kind", "field", "value", "error"), [
+    ("plan", "pending", [], "CANDIDATE_INCONSISTENT"),
+    ("plan", "rows", None, "CANDIDATE_INCONSISTENT"),
+    ("plan", "rows", "drop-row", "CANDIDATE_INCONSISTENT"),
+    ("source", "video_version", "unknown", "CANDIDATE_INCONSISTENT"),
+    ("resolved", "rows", "drop-row", "CANDIDATE_INCONSISTENT"),
+    ("resolved", "decisions", {"ko:6": "keep"}, "CANDIDATE_INCONSISTENT"),
+    ("validation", "rows_sha256", "bad", "VALIDATION_MISMATCH"),
+    ("validation", "valid", 1, "VALIDATION_MISMATCH"),
+    ("revision", "validation_id", "other", "VALIDATION_MISMATCH"),
+    ("revision", "source_id", "other", "VALIDATION_MISMATCH"),
+])
+def test_cut_view_rejects_inconsistent_saved_records(cli, tmp_path, kind, field, value, error):
+    plan = propose(cli)
+    resolved = resolve(cli, plan["candidate_id"])
+    evidence = validate(cli, resolved["candidate_id"])
+    revision = commit(cli, resolved["candidate_id"], evidence["validation_id"])["revision_id"]
+    target = ("--candidate", plan["candidate_id"]) if kind in {"plan", "source"} else ("--revision", revision)
+    assert len(cli("review", *target)["rows"]) == 13
+    record_type, record_id = {
+        "plan": ("candidate", plan["candidate_id"]), "source": ("source", plan["source_id"]),
+        "resolved": ("candidate", resolved["candidate_id"]),
+        "validation": ("validation", evidence["validation_id"]), "revision": ("revision", revision),
+    }[kind]
+    state = tmp_path / "review.db"
+    db = sqlite3.connect(state)
+    with db:
+        data = json.loads(db.execute("SELECT data FROM subtitles_v1 WHERE kind=? AND id=?",
+                                     (record_type, record_id)).fetchone()[0])
+        if value == "drop-row":
+            data[field] = [row for row in data[field] if row["cue_id"] != "ko:6"]
+        elif value is None:
+            del data[field]
+        else:
+            data[field] = value
+        db.execute("UPDATE subtitles_v1 SET data=? WHERE kind=? AND id=?", (json.dumps(data), record_type, record_id))
+    db.close()
+    before = state.read_bytes()
+    files = set(tmp_path.iterdir())
+    cli("review", *target, error=error)
+    assert state.read_bytes() == before and set(tmp_path.iterdir()) == files
 
 
 @pytest.mark.parametrize("invalid", [
@@ -180,6 +343,50 @@ def test_reject_invalid_srt_without_initializing_source(cli, tmp_path):
     cli("status", error="UNKNOWN_WORKSPACE")
     plan = propose(cli)
     assert cli("status")["source_id"] == plan["source_id"]
+
+
+@pytest.mark.parametrize("language", ["ko", "en"])
+@pytest.mark.parametrize("newline", ["\n", "\r\n"], ids=["LF", "CRLF"])
+def test_missing_blank_line_rejects_without_changing_previous_revision(cli, tmp_path, language, newline):
+    cuts = tmp_path / "cuts.json"
+    cuts.write_text('[{"start_ms":3000,"end_ms":4000}]', encoding="utf-8")
+    tracks = {lang: tmp_path / f"{lang}.srt" for lang in ("ko", "en")}
+    other = "en" if language == "ko" else "ko"
+    tracks[other].write_bytes(b"1\n00:00:00,000 --> 00:00:01,000\nControl\n")
+    first = "11\n00:00:01,000 --> 00:00:02,000\nFirst"
+    second = "12\n00:00:03,000 --> 00:00:04,000\nSecond\n"
+    def encode(text):
+        return text.replace("\n", newline).encode("utf-8-sig")
+    srt = tracks[language]
+    good = encode(first + "\n\n" + second)
+    srt.write_bytes(good)
+    plan = propose(cli, cuts=cuts, **tracks)
+    candidate = plan["candidate_id"]
+    evidence = validate(cli, candidate)
+    revision = commit(cli, candidate, evidence["validation_id"])["revision_id"]
+    out = tmp_path / "previous.zip"
+    artifact = cli("export", "--request-id", "previous", "--revision", revision, "--out", out)
+    original_zip = out.read_bytes()
+    db = tmp_path / "review.db"
+    original_db = db.read_bytes()
+    bad = encode(first + "\n" + second)
+    srt.write_bytes(bad)
+    details = propose(cli, "retry", "--base-revision", revision, cuts=cuts, **tracks, error="INVALID_SRT")
+    assert details == {"language": language, "block": 1, "line_in_block": 4, "suspected_cue_number": 12}
+    assert db.read_bytes() == original_db and srt.read_bytes() == bad
+    assert cli("status")["current_revision"] == revision
+    srt.write_bytes(good)
+    corrected = propose(cli, "retry", "--base-revision", revision, cuts=cuts, **tracks)
+    assert corrected == propose(cli, "retry", "--base-revision", revision, cuts=cuts, **tracks)
+    assert [row["classification"] for row in corrected["rows"] if row["language"] == language] == ["kept", "deleted"]
+    assert cli("verify", "--artifact", artifact["artifact_id"], "--bundle", out)["verified"]
+    assert out.read_bytes() == original_zip
+
+
+@pytest.mark.parametrize("payload", ["12\nText", "00:00:03,000 --> 00:00:04,000\nText"])
+def test_standalone_number_or_timestamp_in_payload_remains_valid(payload):
+    cues = parse_srt(f"11\n00:00:01,000 --> 00:00:02,000\n{payload}\n", "en")
+    assert cues[0]["lines"] == payload.splitlines()
 
 
 def test_adjacent_cuts_and_cue_spanning_multiple_cuts(cli, tmp_path):
