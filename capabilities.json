@@ -196,7 +196,7 @@
   },
   "first_check": {
     "path": "first-check.json",
-    "sha256": "9c23153266a042a969a607badc04b7f44ea898b808a9b66747fcbe099af97e21",
+    "sha256": "30805c2a4805167d1b7e9a696de76ce7eb1ebccd9b4363d858d253a6531d8662",
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/subtitles/#your-files",
     "version_check": {
       "argv": [

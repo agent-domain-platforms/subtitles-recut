@@ -24,7 +24,7 @@
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "29a20bbaad9a6d4652e40a33fffc1d037ee7625fb1a181d51a95f60a418244c7"
+    "sha256": "ab0376f0b6fd201f2b2c97d13c8b1ea4f6aa0b6a6148ec505e0f6918ae59e13a"
   },
   "files": {
     ".gitattributes": {
@@ -43,10 +43,10 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "8cdd43985a6cf78853fdfeb6b06382016288cdeebad9e43f3331369b2a13bc97"
+      "sha256": "4170703b6efe9618476803568ec3ce55d4f938355d0fc6d73ec815aade7276c0"
     },
     "capabilities.json": {
-      "sha256": "7944078a02a05cdcdb2575ac879c7ae7b3e55f53aaac1d3a38baca5e342aed26"
+      "sha256": "f518f59a0173ed8fdbfa8f38c9d486983e71c14888653dfede91df333e446ffc"
     },
     "examples/verified/subtitles/README.md": {
       "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -69,7 +69,7 @@
       "sha256": "82c36593d6b55c62d818b709fea64c2ebe8ed130ff7de9938293d3e1b1595dc0"
     },
     "first-check.json": {
-      "sha256": "9c23153266a042a969a607badc04b7f44ea898b808a9b66747fcbe099af97e21"
+      "sha256": "30805c2a4805167d1b7e9a696de76ce7eb1ebccd9b4363d858d253a6531d8662"
     },
     "packages/subtitles/LICENSE": {
       "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -82,9 +82,9 @@
       "sha256": "2028392bf509aa6ee5d4442521c8081e38924a944caeaa5e28ab37ae5bd6eeab"
     },
     "packages/subtitles/README.md": {
-      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_commit": "19b845fbe2f8b7c17875456193a65ed743322352",
       "source_path": "packages/subtitles/README.md",
-      "sha256": "78fc29bd2fb6f1df26e5fc28297886e5ed5e22dd16c5207949dd7a8894533197"
+      "sha256": "e63660b0b232b2509aada4b1d073c4097be2c7b2a7c0f0cd2fcd2d0fec58f6c7"
     },
     "packages/subtitles/THIRD_PARTY_NOTICES.md": {
       "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -208,6 +208,6 @@
     "inputs_path": "docs/first-checks/inputs/subtitles.json",
     "inputs_sha256": "a629601caf4e93405a4f5dd035300d8110d0c66592485ce3fb3bc1bae79de374",
     "helper": "tools/first_checks.py",
-    "helper_sha256": "d70318d15e7eb1a247021c5f523ed66a9bad2f7fea0c3d4a1c9fade78718e8e1"
+    "helper_sha256": "e52830b15e0585388f48cd398607f7c9cbe39b1f8298abc29d2573944f44bb3d"
   }
 }
