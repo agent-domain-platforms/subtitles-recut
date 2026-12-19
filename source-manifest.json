@@ -12,23 +12,23 @@
     "path": "capabilities.json"
   },
   "skill": {
-    "tag": "skills-v0.1.6",
-    "commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+    "tag": "skills-v0.1.7",
+    "commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
     "path": "skills/retime-srt-cuts"
   },
   "example": {
-    "tag": "skills-v0.1.6",
-    "commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+    "tag": "skills-v0.1.7",
+    "commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
     "path": "examples/verified/subtitles",
     "catalog": "site/catalog.json"
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "ea7b17c242c2e42e977db98beadefb37eacf4530d0388eb5affb2992509b37fc"
+    "sha256": "9b726f30cffdf5a11ef60dda8e84db2d053799c025071b7ce53a8c5544157a3c"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": ".gitattributes",
       "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
@@ -49,22 +49,22 @@
       "sha256": "f518f59a0173ed8fdbfa8f38c9d486983e71c14888653dfede91df333e446ffc"
     },
     "examples/verified/subtitles/README.md": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/subtitles/README.md",
       "sha256": "2204901eb72b3799673ebe3a19344682eb8e126adefad31f39535f96d3a9f335"
     },
     "examples/verified/subtitles/run.py": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/subtitles/run.py",
       "sha256": "65aebc1a7189813762d3921655636c946046d66419531b16d070297b0064c577"
     },
     "examples/verified/subtitles/sample/recut.zip": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/subtitles/sample/recut.zip",
       "sha256": "1f41c9e34713c0a82758f2643eafd7175b606dbfb2604f92ba1ab72039f8ccf7"
     },
     "examples/verified/subtitles/sample/workflow-result.json": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/subtitles/sample/workflow-result.json",
       "sha256": "82c36593d6b55c62d818b709fea64c2ebe8ed130ff7de9938293d3e1b1595dc0"
     },
@@ -187,17 +187,17 @@
       "sha256": "092750a46faced34a57b6d7bec6b9d52dd31a41ae05f4acded12d8daabd8d76a"
     },
     "skills/retime-srt-cuts/SKILL.md": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "skills/retime-srt-cuts/SKILL.md",
-      "sha256": "216cbbe6256867887dc858c04b346209b3518839c15d2d99268244d7acde5c7d"
+      "sha256": "378f57cfa854529b055779013b077e7d755264051cd941e343dff65418d6dbc2"
     },
     "tools/source_cli.py": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "tools/source_cli.py",
       "sha256": "4b3b73d1a6955bd15e971686e3090db15ce460d494856a1a655e6322ac35da5e"
     },
     "tools/try_workflow.py": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "tools/try_workflow.py",
       "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
